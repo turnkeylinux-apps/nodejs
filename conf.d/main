@@ -17,6 +17,10 @@ chown -R node:node $EXAMPLES
 
 # Apply the per-user npm configuration to the pre-created service account.
 install -d -o node -g node /home/node/.bashrc.d
+if [ ! -e /home/node/.bashrc ]; then
+    cp /etc/skel/.bashrc /home/node/.bashrc
+    chown node:node /home/node/.bashrc
+fi
 cp /etc/skel/.npmrc /home/node/.npmrc
 echo 'cafile=/etc/ssl/certs/ca-certificates.crt' >> /home/node/.npmrc
 cp /etc/skel/.bashrc.d/nodejs /home/node/.bashrc.d/nodejs

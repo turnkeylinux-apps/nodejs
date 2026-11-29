@@ -27,6 +27,10 @@ test "$(su node -s /bin/bash -c 'npm config get prefix')" = \
     /home/node/.npm-packages
 test "$(su node -s /bin/bash -c 'npm config get cafile')" = \
     /etc/ssl/certs/ca-certificates.crt
+su node -s /bin/bash -c 'bash -ic '\''
+    case ":$PATH:" in *":$HOME/.npm-packages/bin:"*) ;; *) exit 1 ;; esac
+    complete -p npm >/dev/null
+'\'''
 npm audit --help >/dev/null
 test -x /etc/skel/.bashrc.d/npm
 

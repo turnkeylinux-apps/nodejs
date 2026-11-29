@@ -1,3 +1,11 @@
+turnkey-nodejs-19.1 (1) turnkey; urgency=medium
+
+  * Correct the PM2 deployment steps and document saving the process list
+    so an app replaces the default control panel and restarts after reboot.
+  * Load the node user's npm path and shell completion for global installs.
+
+ -- Liraz Siri <liraz@liraz.org>  Sat, 28 Nov 2026 12:55:00 +0800
+
 turnkey-nodejs-19.0.3 (1) turnkey; urgency=medium
 
   * Highlights:

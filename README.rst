@@ -39,14 +39,18 @@ and on top of that:
 
         npm install --global pm2@latest
      
-     pm2 is a production process manager that helps keep your node apps
-     running, supports clustering and makes it easy to manage node
-     apps::
+     PM2 keeps Node.js applications running and supports clustering. To serve
+     your app through the default Nginx proxy, place it where the ``node`` user
+     can read it and configure it to listen on ``127.0.0.1:8000``. The bundled
+     control panel already uses that port. Remove it from the PM2 process list
+     before starting your app, then save the new list so PM2 restores it after
+     reboot::
 
-        # su node
-        $ pm2 start --max-memory-restart 500M /opt/yourapp/app.js
-        $ pm2 stop tklweb-cp
-        $ pm2 list
+        su node
+        pm2 delete "TurnKey Linux CP"
+        pm2 start --max-memory-restart 500M /opt/yourapp/app.js
+        pm2 save
+        pm2 list
 
    - Default Nginx configuration template::
 
