@@ -6,9 +6,20 @@ EXAMPLES=/opt/node-examples
 mkdir -p $EXAMPLES
 cd $EXAMPLES
 
-for i in Hendrik/node-by-example shapeshed/express_example shapeshed/nodejsbook.io.examples azat-co/practicalnode; do
-    git clone "https://github.com/$i.git"
-done
+# Clone the released examples at known commits while retaining each upstream
+# tracking branch so administrators can update the examples later.
+while read -r repository commit; do
+    directory=${repository##*/}
+    git clone "https://github.com/$repository.git" "$directory"
+    git -C "$directory" cat-file -e "$commit^{commit}"
+    git -C "$directory" reset --hard "$commit"
+    test "$(git -C "$directory" rev-parse HEAD)" = "$commit"
+done <<'EOF'
+Hendrik/node-by-example 632f7f5ebd1a02a2525f32a14289ae91823ca042
+shapeshed/express_example 3de0ae190114ad8b42434170f57146ba9e700d32
+shapeshed/nodejsbook.io.examples a2d0422819bf56abfe4d509f5e75d2ac188c3b29
+azat-co/practicalnode be292d1a31bfb71c355fded6ba15b0333dc5c7be
+EOF
 
 cd practicalnode
 find -type d -name node_modules -exec rm -rf \{} \+
