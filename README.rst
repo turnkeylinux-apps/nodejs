@@ -47,6 +47,7 @@ and on top of that:
      reboot::
 
         su node
+        cd /opt/yourapp
         pm2 delete "TurnKey Linux CP"
         pm2 start --max-memory-restart 500M /opt/yourapp/app.js
         pm2 save
